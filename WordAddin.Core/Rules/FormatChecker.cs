@@ -45,6 +45,8 @@ namespace WordAddin.Core.Rules
         /// <returns>Danh sách lỗi (có thể rỗng). Không bao giờ trả về null.</returns>
         public static List<FormatIssue> Check(DocumentModel doc)
         {
+            if (doc == null) throw new ArgumentNullException(nameof(doc));
+
             var issues = new List<FormatIssue>();
             CheckMargin(issues, "top", doc.Page.TopMm, DecreeSpec.TopMinMm, DecreeSpec.TopMaxMm, "Lề trên", (d, v) => d.Page.TopMm = v);
             CheckMargin(issues, "bottom", doc.Page.BottomMm, DecreeSpec.BottomMinMm, DecreeSpec.BottomMaxMm, "Lề dưới", (d, v) => d.Page.BottomMm = v);
@@ -64,11 +66,25 @@ namespace WordAddin.Core.Rules
                         Severity = IssueSeverity.Error,
                         MessageVi = $"Đoạn {idx + 1}: font \"{p.FontName}\" không đúng quy định (Times New Roman).",
                         FixLabelVi = "Đổi sang Times New Roman",
-                        Fix = d => d.Paragraphs[idx].FontName = DecreeSpec.FontName
+                        Fix = d => SetFontByIndex(d, idx, DecreeSpec.FontName)
                     });
                 }
             }
             return issues;
+        }
+
+        /// <summary>
+        /// Đổi font của đoạn có <see cref="ParagraphInfo.Index"/> cho trước.
+        /// Tìm theo Index, không theo vị trí trong danh sách, để không sửa nhầm đoạn.
+        /// Không làm gì nếu không tìm thấy đoạn.
+        /// </summary>
+        /// <param name="doc">Tài liệu cần sửa.</param>
+        /// <param name="index">Index của đoạn cần sửa.</param>
+        /// <param name="fontName">Tên font mới.</param>
+        private static void SetFontByIndex(DocumentModel doc, int index, string fontName)
+        {
+            var target = doc.Paragraphs.Find(x => x.Index == index);
+            if (target != null) target.FontName = fontName;
         }
 
         /// <summary>

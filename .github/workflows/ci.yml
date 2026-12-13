@@ -1,0 +1,33 @@
+name: CI (build and test Core)
+
+# Chỉ chạy trên runner GitHub-hosted (windows-latest).
+# KHÔNG dùng runner tự host cho workflow này: pull request từ người lạ có thể chạy mã trên máy bạn.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-core:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Restore packages
+        run: nuget restore WordAddin.Core.Tests/WordAddin.Core.Tests.csproj
+
+      - name: Build Core and tests
+        run: msbuild WordAddin.Core.Tests/WordAddin.Core.Tests.csproj /p:Configuration=Release
+
+      - name: Run tests
+        run: .\WordAddin.Core.Tests\bin\Release\WordAddin.Core.Tests.exe

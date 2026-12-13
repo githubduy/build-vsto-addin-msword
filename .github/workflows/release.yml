@@ -24,6 +24,9 @@ jobs:
       - name: Restore NuGet packages
         run: nuget restore WordAddin.sln
 
+      - name: Build core rules library (Word 2016/2019 compatible, .NET Framework 4.8)
+        run: msbuild WordAddin.Core/WordAddin.Core.csproj /p:Configuration=Release
+
       - name: Build and publish (ClickOnce / VSTO installer)
         run: >
           msbuild WordAddin/WordAddin.csproj

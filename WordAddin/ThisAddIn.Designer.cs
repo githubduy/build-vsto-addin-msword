@@ -1,7 +1,7 @@
 // Entry-point wiring for the VSTO add-in.
 namespace WordAddin
 {
-    partial class ThisAddIn
+    partial class ThisAddIn : Microsoft.Office.Tools.AddInBase
     {
         private void InternalStartup()
         {

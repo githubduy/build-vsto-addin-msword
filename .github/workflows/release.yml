@@ -24,35 +24,6 @@ jobs:
       - name: Restore NuGet packages
         run: nuget restore WordAddin.sln
 
-      - name: Diagnose VSTO runtime types
-        continue-on-error: true
-        shell: powershell
-        run: |
-          $d = "C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\ReferenceAssemblies\v4.0"
-          Add-Type -AssemblyName System.Windows.Forms
-          Add-Type -AssemblyName System.Core
-          [AppDomain]::CurrentDomain.add_AssemblyResolve({
-            param($sender, $args)
-            $n = (New-Object System.Reflection.AssemblyName $args.Name).Name
-            $p = Join-Path $d ($n + ".dll")
-            if (Test-Path $p) { return [Reflection.Assembly]::LoadFrom($p) }
-            return $null
-          })
-          $names = @("Microsoft.VisualStudio.Tools.Applications.Runtime.dll","Microsoft.Office.Tools.v4.0.Framework.dll","Microsoft.Office.Tools.Common.v4.0.Utilities.dll","Microsoft.Office.Tools.Word.v4.0.Utilities.dll","Microsoft.Office.Tools.Word.dll","Microsoft.Office.Tools.dll","Microsoft.VisualStudio.Tools.Applications.Hosting.dll")
-          foreach ($n in $names) {
-            $p = Join-Path $d $n
-            Write-Output "== $n exists=$(Test-Path $p)"
-            try {
-              $asm = [Reflection.Assembly]::LoadFrom($p)
-              foreach ($t in $asm.GetExportedTypes()) {
-                if ($t.FullName -match 'AddIn|Startup|Application|Base|Wrapper') {
-                  $b = if ($t.BaseType) { $t.BaseType.FullName } else { '-' }
-                  Write-Output "  TYPE $($t.FullName) : $b"
-                }
-              }
-            } catch { Write-Output "  load failed: $($_.Exception.Message)" }
-          }
-
       - name: Build and publish (ClickOnce / VSTO installer)
         run: >
           msbuild WordAddin/WordAddin.csproj

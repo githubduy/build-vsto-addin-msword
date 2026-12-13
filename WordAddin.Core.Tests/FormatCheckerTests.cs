@@ -78,7 +78,7 @@ namespace WordAddin.Core.Tests
 
         /// <summary>
         /// Hành động sửa phải tìm đoạn theo Index, không theo vị trí trong danh sách.
-        /// Đoạn có Index = 5 đặt ở vị trí 0 phải là đoạn được sửa.
+        /// Đoạn có Index = 5 đặt ở vị trí 0 phải là đoạn được sửa, đoạn Index 0 ở vị trí 1 không đổi.
         /// </summary>
         private static void FixTargetsParagraphByIndexNotPosition()
         {
@@ -88,9 +88,10 @@ namespace WordAddin.Core.Tests
             var issues = FormatChecker.Check(doc);
             var target = issues.Single(i => i.MessageVi.Contains("Đoạn 6"));
             target.Fix(doc);
-            Assert(doc.Paragraphs[0].FontName == "Arial", "Không được sửa đoạn ở vị trí 0 khi Index là 5");
-            Assert(doc.Paragraphs[1].FontName == "Arial", "Không được sửa đoạn có Index 0");
+            // Đoạn Index 5 nằm ở vị trí 0 trong danh sách và phải được sửa.
             Assert(doc.Paragraphs.Single(p => p.Index == 5).FontName == DecreeSpec.FontName, "Đoạn Index 5 phải được sửa");
+            // Đoạn Index 0 nằm ở vị trí 1 và không được đụng tới.
+            Assert(doc.Paragraphs.Single(p => p.Index == 0).FontName == "Arial", "Không được sửa đoạn có Index 0");
         }
 
         /// <summary>

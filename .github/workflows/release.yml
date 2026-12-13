@@ -1,0 +1,60 @@
+name: Build and release Word add-in
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Restore NuGet packages
+        run: nuget restore WordAddin.sln
+
+      - name: Build and publish (ClickOnce / VSTO installer)
+        run: >
+          msbuild WordAddin/WordAddin.csproj
+          /t:Publish
+          /p:Configuration=Release
+          /p:PublishDir=${{ github.workspace }}\publish\
+          /p:ApplicationVersion=1.0.0.${{ github.run_number }}
+
+      - name: Package single installer archive
+        shell: pwsh
+        run: |
+          $out = "WordAddin-Setup.zip"
+          Compress-Archive -Path "publish\*" -DestinationPath $out -Force
+          Get-ChildItem $out
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WordAddin-Setup
+          path: WordAddin-Setup.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: WordAddin-Setup
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${{ github.ref_name }}" WordAddin-Setup.zip --title "${{ github.ref_name }}" --generate-notes

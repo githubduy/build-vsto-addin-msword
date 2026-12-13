@@ -31,7 +31,8 @@ Lớp chỉ chứa hằng số, không có hàm.
 |---|---|---|
 | `IssueSeverity` | enum | `Warning`, `Error`. |
 | `FormatIssue` | class | Một lỗi: `Code`, `Severity`, `MessageVi`, `FixLabelVi`, `Fix`. |
-| `FormatChecker.Check` | `List<FormatIssue> Check(DocumentModel doc)` | Kiểm tra bốn lề và font của đoạn không rỗng. Trả về danh sách lỗi, không bao giờ null. |
+| `FormatChecker.Check` | `List<FormatIssue> Check(DocumentModel doc)` | Kiểm tra bốn lề và font của đoạn không rỗng. Trả về danh sách lỗi, không bao giờ null. Ném `ArgumentNullException` nếu `doc` là null. |
+| `FormatChecker.SetFontByIndex` (private) | `void SetFontByIndex(DocumentModel doc, int index, string fontName)` | Đổi font của đoạn có `Index` khớp, tìm theo Index chứ không theo vị trí. Không làm gì nếu không tìm thấy. |
 | `FormatChecker.CheckMargin` (private) | `void CheckMargin(List<FormatIssue>, string code, double value, double min, double max, string label, Action<DocumentModel,double> setter)` | Thêm lỗi nếu một lề ngoài khoảng. Gợi ý sửa là giá trị giữa khoảng. |
 
 ## WordAddin (VSTO, cần Visual Studio để build đầy đủ)
@@ -61,8 +62,29 @@ Lớp chỉ chứa hằng số, không có hàm.
 | `OnHelloClicked` | `void OnHelloClicked(IRibbonControl control)` | Callback nút "Hello". Chèn một dòng chữ vào con trỏ Word. |
 | `GetResourceText` (private) | `string GetResourceText(string resourceName)` | Đọc tài nguyên nhúng trong assembly thành chuỗi. |
 
+## WordAddin.Core.Tests (console, không cần NuGet)
+
+### `WordAddin.Core.Tests/Program.cs`
+| Hàm | Chữ ký | Mô tả |
+|---|---|---|
+| `Main` | `int Main(string[] args)` | Chạy mọi test, in PASS/FAIL, trả về 0 nếu đạt hết, 1 nếu có lỗi. |
+
+### `WordAddin.Core.Tests/FormatCheckerTests.cs`
+| Hàm | Chữ ký | Mô tả |
+|---|---|---|
+| `All` | `Action[] All()` | Liệt kê các test cần chạy. |
+| `NoIssuesWhenCompliant` | `void ()` | Tài liệu đúng không có lỗi. |
+| `TopMarginTooSmallIsReportedAndFixable` | `void ()` | Lề trên 10 mm báo `MARGIN_TOP` và sửa về 22,5 mm. |
+| `FontNameWrongIsReportedAndFixable` | `void ()` | Font Arial báo `FONT_NAME` và sửa về Times New Roman. |
+| `EmptyParagraphIsIgnored` | `void ()` | Đoạn rỗng không bị kiểm tra font. |
+| `FixTargetsParagraphByIndexNotPosition` | `void ()` | Hành động sửa đúng đoạn theo Index. |
+| `NullDocumentThrows` | `void ()` | Truyền null ném `ArgumentNullException`. |
+| `Compliant` (private) | `DocumentModel Compliant()` | Tạo tài liệu mẫu đúng quy định. |
+| `Single` (private) | `FormatIssue Single(List<FormatIssue>)` | Lấy đúng một lỗi, báo lỗi nếu số lượng khác 1. |
+| `Assert` (private) | `void Assert(bool, string)` | Ném lỗi nếu điều kiện sai. |
+
 ## Chưa có (kế hoạch)
 - Đọc tài liệu Word vào `DocumentModel` (cần project VSTO hoàn chỉnh).
 - Task pane tiếng Việt với nút "Sửa" / "Bỏ qua".
 - Nạp mẫu tài liệu.
-- Unit test cho `FormatChecker`.
+- Kiểm tra khổ giấy, cỡ chữ và căn lề (xem `docs/ROADMAP.md`, M1).

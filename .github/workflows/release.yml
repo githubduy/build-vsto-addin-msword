@@ -25,10 +25,11 @@ jobs:
         run: nuget restore WordAddin.sln
 
       - name: Diagnose VSTO runtime types
+        continue-on-error: true
         shell: pwsh
         run: |
           $dir = "C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\ReferenceAssemblies\v4.0"
-          Get-ChildItem $dir -Filter "Microsoft.Office.Tools*.dll","Microsoft.VisualStudio.Tools*.dll" | ForEach-Object {
+          Get-ChildItem -Path $dir -Include "Microsoft.Office.Tools*.dll","Microsoft.VisualStudio.Tools*.dll" -File | ForEach-Object {
             Write-Output "== $($_.Name)"
             try {
               $asm = [Reflection.Assembly]::LoadFrom($_.FullName)

@@ -1,0 +1,78 @@
+{
+  "$comment": "Template thể thức theo Nghị định 30/2020/NĐ-CP, Phụ lục I. Nguồn: bản PDF VCCI, chưa đối chiếu Công báo. Xem docs/REQUIREMENTS_ND30.md.",
+  "source": "Nghị định 30/2020/NĐ-CP, Phụ lục I",
+  "verified_against_official": false,
+  "page": {
+    "paper": "A4",
+    "paperWidthMm": 210,
+    "paperHeightMm": 297,
+    "orientation": "portrait",
+    "marginsMm": {
+      "top": { "min": 20, "max": 25 },
+      "bottom": { "min": 20, "max": 25 },
+      "left": { "min": 30, "max": 35 },
+      "right": { "min": 15, "max": 20 }
+    },
+    "pageNumber": { "format": "arabic", "startAt": 1, "sizePt": [13, 14], "position": "header-center", "hideOnFirstPage": true }
+  },
+  "font": {
+    "name": "Times New Roman",
+    "encoding": "TCVN 6909:2001 Unicode",
+    "color": "black"
+  },
+  "bodyParagraph": {
+    "alignment": "justify",
+    "firstLineIndentCm": [1, 1.27],
+    "spaceBeforeAfterPtMin": 6,
+    "lineSpacing": { "min": "single", "max": 1.5 }
+  },
+  "components": [
+    { "id": 1, "name": "Quốc hiệu", "position": "top-right", "bold": true, "caps": true, "sizePt": [12, 13], "required": true },
+    { "id": 1, "name": "Tiêu ngữ", "position": "center-below-national-name", "bold": true, "caps": false, "sizePt": [13, 14], "underline": "solid-line", "required": true },
+    { "id": 2, "name": "Tên cơ quan chủ quản", "position": "center", "bold": false, "caps": true, "sizePt": [12, 13], "required": false },
+    { "id": 2, "name": "Tên cơ quan ban hành", "position": "center", "bold": true, "caps": true, "sizePt": [12, 13], "underline": "solid-line", "required": true },
+    { "id": 3, "name": "Số, ký hiệu", "position": "center-below-agency", "sizePt": [13], "required": true },
+    { "id": 4, "name": "Địa danh, ngày tháng", "position": "same-line-as-number", "italic": true, "sizePt": [13, 14], "required": true },
+    { "id": "5a", "name": "Tên loại văn bản", "position": "center", "bold": true, "caps": true, "sizePt": [13, 14], "required": true },
+    { "id": "5a", "name": "Trích yếu", "position": "center", "bold": true, "caps": false, "sizePt": [13, 14], "underline": "solid-line", "required": true },
+    { "id": "5b", "name": "V/v (công văn)", "position": "center-below-number", "sizePt": [12, 13], "spaceBeforePt": 6, "required": false },
+    { "id": 6, "name": "Căn cứ ban hành", "italic": true, "endsWith": [";", "."], "required": false },
+    { "id": 6, "name": "Nội dung", "alignment": "justify", "required": true },
+    { "id": "7a", "name": "Quyền hạn ký (TM., KT., TL., Q., TUQ.)", "bold": true, "caps": true, "sizePt": [13, 14], "required": false },
+    { "id": "7b", "name": "Chức vụ người ký", "bold": true, "caps": true, "sizePt": [13, 14], "required": true },
+    { "id": "7c", "name": "Chữ ký", "imageColor": "blue", "imageFormat": "png-transparent", "required": false },
+    { "id": "7b", "name": "Họ tên người ký", "position": "center-below-title", "bold": true, "sizePt": [13, 14], "required": true },
+    { "id": 8, "name": "Dấu cơ quan", "color": "red", "imageFormat": "png-transparent", "overlapFraction": "1/3 chữ ký, lệch trái", "required": false },
+    { "id": "9a", "name": "Kính gửi", "sizePt": [13, 14], "colon": true, "required": false },
+    { "id": "9b", "name": "Nơi nhận", "italic": true, "bold": true, "sizePt": [12], "position": "left-margin", "required": true },
+    { "id": "9b", "name": "Danh sách nơi nhận", "bulletLeftMargin": true, "sizePt": [11], "required": true },
+    { "id": "9b", "name": "Lưu: VT", "sizePt": [11], "required": true },
+    { "id": "10a", "name": "Độ mật", "position": "top-left-box", "required": false },
+    { "id": "10b", "name": "Độ khẩn (HỎA TỐC, THƯỢNG KHẨN, KHẨN)", "color": "red", "bold": true, "sizePt": [13, 14], "box": { "borderSingle": true, "sizeMm": ["30x8", "40x8", "20x8"] }, "required": false },
+    { "id": 11, "name": "Phạm vi lưu hành", "bold": true, "caps": true, "box": { "borderSingle": true }, "required": false },
+    { "id": 12, "name": "Ký hiệu người soạn, số bản", "caps": true, "sizePt": [11], "required": false },
+    { "id": 13, "name": "Địa chỉ, email, website, điện thoại", "sizePt": [11, 12], "required": false },
+    { "id": "digital-sign-info", "name": "Thông tin ký số", "sizePt": [10], "font": "Times New Roman", "position": "top-right-first-page", "required": false }
+  ],
+  "appendix": {
+    "label": "Phụ lục",
+    "labelBold": true,
+    "labelSizePt": 14,
+    "titleBold": true,
+    "titleCaps": true,
+    "titleSizePt": [13, 14],
+    "referenceLine": { "italic": true, "sizePt": [13, 14], "onlyForPaperDocs": true },
+    "romanNumeralsIfMultiple": true
+  },
+  "signing": {
+    "titlePrefixes": ["TM.", "KT.", "TL.", "Q.", "TUQ."],
+    "noAcademicTitles": true,
+    "digitalSignatureDisplay": "no-image"
+  },
+  "unverified": [
+    "Tọa độ chính xác các ô 1–13 (sơ đồ hình ảnh, Mục IV Phần I)",
+    "Cỡ chữ 'Lưu VT' và số bản (cần xác nhận trong bản gốc)",
+    "Hiệu lực hiện hành của Nghị định 30/2020/NĐ-CP",
+    "Thông tư 01/2011/TT-BNV (chưa tra cứu)"
+  ]
+}

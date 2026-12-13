@@ -24,17 +24,16 @@ Bạn cần có:
 
 ---
 
-## Bước 1: Tải thư mục này về máy
+## Bước 1: Tải 2 file script về máy
 
-1. Mở trình duyệt, vào trang repo trên GitHub.
-2. Vào thư mục `scripts`.
-3. Bấm vào từng file `install-vs.cmd` và `install-runner.cmd`, rồi bấm nút **Download raw file** (biểu tượng mũi tên xuống). Lưu vào thư mục dễ tìm, ví dụ `C:\Setup`.
+Cách nhanh nhất: bấm vào link, trình duyệt sẽ tự tải file về.
 
-Hoặc, nếu bạn đã cài Git, mở cửa sổ lệnh và gõ:
+- **Script cài Visual Studio:** https://raw.githubusercontent.com/githubduy/build-vsto-addin-msword/main/scripts/install-vs.cmd
+- **Script cài runner:** https://raw.githubusercontent.com/githubduy/build-vsto-addin-msword/main/scripts/install-runner.cmd
 
-```
-git clone https://github.com/githubduy/build-vsto-addin-msword C:\Setup\build-vsto-addin-msword
-```
+Sau khi tải xong, nếu trình duyệt lưu file dưới dạng `.txt` thì đổi tên lại thành `.cmd`.
+
+Gợi ý: tạo thư mục `C:\Setup`, rồi lưu cả hai file vào đó. Trong các bước sau, chạy lệnh từ thư mục này.
 
 ---
 
@@ -56,12 +55,6 @@ Cửa sổ đen hiện ra, có tiêu đề "Administrator". Giữ cửa sổ nà
 
    ```
    cd C:\Setup
-   ```
-
-   Nếu bạn clone từ Git, dùng:
-
-   ```
-   cd C:\Setup\build-vsto-addin-msword\scripts
    ```
 
 2. Chạy script:
@@ -132,7 +125,10 @@ Token có thể đã hết hạn. Quay lại Bước 4, lấy token mới, rồi
 
 - **Word cần có sẵn để test plugin.** Việc build không cần mở Word, nhưng để chạy thử plugin trên Word 2016 và Word 2019 thì máy phải có Word. Office cần có bản quyền hợp lệ.
 - **Máy phải bật khi cần build.** Runner chạy như một dịch vụ Windows. Nếu tắt máy, GitHub sẽ không build được.
-- **Không dùng runner cho repo công khai.** Repo này là repo riêng tư, nên an toàn.
+- **Cảnh báo bảo mật: repo này là công khai.** Bất kỳ ai cũng có thể mở pull request. Nếu runner nhận việc từ pull request lạ, mã độc có thể chạy trên máy bạn. Vì vậy:
+  - Chỉ chạy workflow từ nhánh `main` do chính bạn push, không cho chạy workflow từ pull request.
+  - Chỉ dùng máy này làm runner cho repo này, không dùng cho việc khác.
+  - Nên đổi repo sang riêng tư nếu không cần công khai.
 - **Gỡ runner khi không dùng nữa:** vào `C:\actions-runner`, mở cửa sổ lệnh Administrator, chạy `svc.cmd stop`, rồi `svc.cmd uninstall`, sau đó `config.cmd remove --token TOKEN_MOI`.
 
 ---

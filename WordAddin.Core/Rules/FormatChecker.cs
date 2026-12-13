@@ -4,20 +4,45 @@ using WordAddin.Core.Model;
 
 namespace WordAddin.Core.Rules
 {
-    public enum IssueSeverity { Warning, Error }
+    /// <summary>
+    /// Mức độ nghiêm trọng của một lỗi thể thức.
+    /// </summary>
+    public enum IssueSeverity
+    {
+        /// <summary>Cảnh báo, không bắt buộc sửa.</summary>
+        Warning,
+        /// <summary>Lỗi, không đúng quy định.</summary>
+        Error
+    }
 
+    /// <summary>
+    /// Một lỗi thể thức, kèm thông báo tiếng Việt và hành động sửa tự động (nếu có).
+    /// </summary>
     public class FormatIssue
     {
+        /// <summary>Mã lỗi ổn định, ví dụ MARGIN_TOP, FONT_NAME.</summary>
         public string Code { get; set; }
+        /// <summary>Mức độ nghiêm trọng.</summary>
         public IssueSeverity Severity { get; set; }
+        /// <summary>Thông báo tiếng Việt hiển thị cho người dùng.</summary>
         public string MessageVi { get; set; }
-        public string FixLabelVi { get; set; }   // null nếu không có gợi ý tự động
+        /// <summary>Nhãn nút sửa, ví dụ "Đổi sang Times New Roman". Null nếu không có gợi ý tự động.</summary>
+        public string FixLabelVi { get; set; }
+        /// <summary>Hành động sửa trên mô hình tài liệu. Null nếu không có gợi ý tự động.</summary>
         public Action<DocumentModel> Fix { get; set; }
     }
 
-    // Kiểm tra mô hình tài liệu theo DecreeSpec. Không gọi Word, nên chạy được trong unit test.
+    /// <summary>
+    /// Kiểm tra mô hình tài liệu theo <see cref="DecreeSpec"/>.
+    /// Không gọi Word, nên chạy được trong unit test và không cần Office.
+    /// </summary>
     public static class FormatChecker
     {
+        /// <summary>
+        /// Kiểm tra lề trang và font của từng đoạn văn không rỗng.
+        /// </summary>
+        /// <param name="doc">Tài liệu cần kiểm tra. Không được null.</param>
+        /// <returns>Danh sách lỗi (có thể rỗng). Không bao giờ trả về null.</returns>
         public static List<FormatIssue> Check(DocumentModel doc)
         {
             var issues = new List<FormatIssue>();
@@ -46,6 +71,16 @@ namespace WordAddin.Core.Rules
             return issues;
         }
 
+        /// <summary>
+        /// Thêm lỗi nếu một lề nằm ngoài khoảng quy định. Gợi ý sửa là giá trị giữa khoảng.
+        /// </summary>
+        /// <param name="issues">Danh sách lỗi để thêm vào.</param>
+        /// <param name="code">Hậu tố mã lỗi, ví dụ "top".</param>
+        /// <param name="value">Giá trị lề hiện tại, mm.</param>
+        /// <param name="min">Giá trị nhỏ nhất cho phép, mm.</param>
+        /// <param name="max">Giá trị lớn nhất cho phép, mm.</param>
+        /// <param name="label">Tên tiếng Việt của lề, dùng trong thông báo.</param>
+        /// <param name="setter">Hàm ghi giá trị mới vào mô hình khi người dùng chọn sửa.</param>
         private static void CheckMargin(List<FormatIssue> issues, string code, double value, double min, double max,
             string label, Action<DocumentModel, double> setter)
         {

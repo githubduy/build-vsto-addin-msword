@@ -24,6 +24,18 @@ jobs:
       - name: Restore NuGet packages
         run: nuget restore WordAddin.sln
 
+      - name: Diagnose VSTO runtime types
+        shell: pwsh
+        run: |
+          $dir = "C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\ReferenceAssemblies\v4.0"
+          Get-ChildItem $dir -Filter "Microsoft.Office.Tools*.dll","Microsoft.VisualStudio.Tools*.dll" | ForEach-Object {
+            Write-Output "== $($_.Name)"
+            try {
+              $asm = [Reflection.Assembly]::LoadFrom($_.FullName)
+              $asm.GetExportedTypes() | Where-Object { $_.Name -match 'AddIn|Startup|Shutdown|Application' } | ForEach-Object { Write-Output "  $($_.FullName)" }
+            } catch { Write-Output "  load failed: $_" }
+          }
+
       - name: Build and publish (ClickOnce / VSTO installer)
         run: >
           msbuild WordAddin/WordAddin.csproj

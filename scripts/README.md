@@ -20,6 +20,7 @@ Bạn cần có:
 3. **Ít nhất 30 GB dung lượng trống** trên ổ C.
 4. **Tài khoản quản trị (Administrator)** trên máy. Nếu máy là máy công ty, hãy nhờ bộ phận IT.
 5. **Tài khoản GitHub** có quyền quản lý repo `githubduy/build-vsto-addin-msword`.
+6. **Microsoft Word 2016 hoặc 2019 đã được cài sẵn** trên máy. Để kiểm tra: mở Word, vào **File > Account > About Word** và xem số phiên bản.
 
 ---
 
@@ -129,7 +130,7 @@ Token có thể đã hết hạn. Quay lại Bước 4, lấy token mới, rồi
 
 ## Những điều cần biết
 
-- **Word không được cài tự động.** Bạn cần tự cài Microsoft Office 2016 hoặc 2019 để test plugin. Office cần có bản quyền hợp lệ.
+- **Word cần có sẵn để test plugin.** Việc build không cần mở Word, nhưng để chạy thử plugin trên Word 2016 và Word 2019 thì máy phải có Word. Office cần có bản quyền hợp lệ.
 - **Máy phải bật khi cần build.** Runner chạy như một dịch vụ Windows. Nếu tắt máy, GitHub sẽ không build được.
 - **Không dùng runner cho repo công khai.** Repo này là repo riêng tư, nên an toàn.
 - **Gỡ runner khi không dùng nữa:** vào `C:\actions-runner`, mở cửa sổ lệnh Administrator, chạy `svc.cmd stop`, rồi `svc.cmd uninstall`, sau đó `config.cmd remove --token TOKEN_MOI`.
